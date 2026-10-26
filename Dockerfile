@@ -6,7 +6,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 APP_REVISION=${APP_REVISION}
 WORKDIR /srv
 COPY requirements.lock .
 RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r requirements.lock \
-    && groupadd --gid 10001 app && useradd --uid 10001 --gid 10001 --no-create-home app
+    && addgroup -g 10001 -S app \
+    && adduser -u 10001 -S -D -H -G app app
 COPY app ./app
 COPY gunicorn.conf.py .
 USER 10001:10001
