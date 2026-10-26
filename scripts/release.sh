@@ -11,7 +11,14 @@ REGISTRY="${ECR_URI%%/*}"
 aws ecr get-login-password --region "$AWS_DEFAULT_REGION" | docker login --username AWS --password-stdin "$REGISTRY"
 TAG="${REVISION}-$(python -c 'import uuid; print(uuid.uuid4().hex[:12])')"
 IMAGE="$ECR_URI:$TAG"
-docker build --platform linux/amd64 --build-arg "PYTHON_BASE=$PYTHON_BASE" --build-arg "APP_REVISION=$REVISION" -t "$IMAGE" .
+docker buildx build \
+  --platform linux/amd64 \
+  --provenance=false \
+  --sbom=false \
+  --load \
+  --build-arg "PYTHON_BASE=$PYTHON_BASE" \
+  --build-arg "APP_REVISION=$REVISION" \
+  -t "$IMAGE" .
 # Run the actual container as non-root with the production read-only configuration.
 CID=$(docker run -d --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges -p 127.0.0.1:18080:8080 "$IMAGE")
 trap 'docker rm -f "$CID" >/dev/null 2>&1 || true' EXIT
