@@ -1,0 +1,16 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - python -m pip install --only-binary=:all: --require-hashes -r requirements.lock
+      - python -m pip install pip-audit==2.9.0
+  build:
+    commands:
+      - bash scripts/release.sh
+artifacts:
+  files:
+    - imagedefinitions.json
+    - release.json
+    - package-inventory.json

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+config/parameters.json
+config/bootstrap.json
+work/
+reports/
+config/network-parameters.json
+release.json
+imagedefinitions.json
+package-inventory.json
+reports-runtime.txt

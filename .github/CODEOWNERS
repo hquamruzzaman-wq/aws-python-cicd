@@ -1,0 +1,6 @@
+# Replace with a real GitHub team before enabling required code-owner review.
+/infra/ @YOUR-ORG/platform-team
+/scripts/ @YOUR-ORG/platform-team
+/.github/ @YOUR-ORG/platform-team
+/Dockerfile @YOUR-ORG/platform-team
+/requirements.lock @YOUR-ORG/platform-team

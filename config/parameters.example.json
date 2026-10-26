@@ -1,0 +1,16 @@
+[
+  {"ParameterKey":"Project","ParameterValue":"python-api"},
+  {"ParameterKey":"VpcId","ParameterValue":"vpc-REPLACE"},
+  {"ParameterKey":"PublicSubnets","ParameterValue":"subnet-PUBLIC-A,subnet-PUBLIC-B"},
+  {"ParameterKey":"PrivateSubnets","ParameterValue":"subnet-PRIVATE-A,subnet-PRIVATE-B"},
+  {"ParameterKey":"RepositoryName","ParameterValue":"python-api-images"},
+  {"ParameterKey":"InitialImage","ParameterValue":"123456789012.dkr.ecr.us-east-1.amazonaws.com/python-api-images@sha256:REPLACE"},
+  {"ParameterKey":"PythonBase","ParameterValue":"python:3.12-slim-bookworm@sha256:REPLACE"},
+  {"ParameterKey":"ConnectionArn","ParameterValue":"arn:aws:codeconnections:us-east-1:123456789012:connection/REPLACE"},
+  {"ParameterKey":"GitHubRepository","ParameterValue":"YOUR-ORG/YOUR-REPO"},
+  {"ParameterKey":"CertificateArn","ParameterValue":"arn:aws:acm:us-east-1:123456789012:certificate/REPLACE"},
+  {"ParameterKey":"HostedZoneId","ParameterValue":"ZREPLACE"},
+  {"ParameterKey":"StagingDomain","ParameterValue":"staging-api.example.com"},
+  {"ParameterKey":"ProductionDomain","ParameterValue":"api.example.com"},
+  {"ParameterKey":"AlarmEmail","ParameterValue":"ops@example.com"}
+]

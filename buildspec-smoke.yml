@@ -1,0 +1,9 @@
+version: 0.2
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+  build:
+    commands:
+      - export EXPECTED_REVISION=$(python -c 'import json,os; print(json.load(open(os.environ["CODEBUILD_SRC_DIR_Release"]+"/release.json"))["REVISION"])')
+      - python scripts/smoke.py --url "$SERVICE_URL" --revision "$EXPECTED_REVISION" --environment "$APP_ENV"
