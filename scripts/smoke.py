@@ -11,13 +11,14 @@ p.add_argument("--revision", required=True)
 p.add_argument("--environment", required=True)
 p.add_argument("--attempts", type=int, default=12)
 a = p.parse_args()
-if urlparse(a.url).scheme != "https" or not 1 <= a.attempts <= 60:
-    p.error("HTTPS and 1..60 attempts are required")
+scheme = urlparse(a.url).scheme
+if scheme not in ({"http", "https"} if a.environment == "staging" else {"https"}) or not 1 <= a.attempts <= 60:
+    p.error("Invalid URL scheme or attempts; HTTP is allowed only for staging")
 for attempt in range(a.attempts):
     try:
         for path in ("/health/ready", "/version"):
             with urllib.request.urlopen(a.url.rstrip("/")+path, timeout=5) as response:
-                if urlparse(response.url).scheme != "https":
+                if urlparse(response.url).scheme != scheme:
                     raise RuntimeError("unexpected HTTP redirect")
                 body = json.load(response)
                 if path == "/health/ready" and body != {"status": "ok"}:
